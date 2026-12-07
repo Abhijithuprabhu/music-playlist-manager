@@ -121,6 +121,6 @@ This project is intended to practise:
 -   Searching and traversal
 -   Keyboard input and basic console interaction
 
-## Author
+## Developer
 
 Abhijith U Prabhu
