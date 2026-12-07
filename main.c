@@ -10,10 +10,12 @@
 //display forward
 //display backward
 
+
+//search song by name or id
+
 //insert song at beginning
 //insert song at end
 //insert song at particular position
-//search song by name or id
 //delete any song by id or name
 
 
@@ -41,11 +43,15 @@ int main()
     song *head =NULL;
     song *tail =NULL;
 
+    int search_choice;
+    int search_id;
+    char search_name[100];
+
 
     song *newsong;
     do
     {
-    printf("\n1.add song\n2.display forward\n3.display backward\n4.exit\nenter the choice: ");
+    printf("\n1.add song\n2.display forward\n3.display backward\n4.search\n5.exit\n\nenter the choice: ");
     scanf("%d",&choice);
     switch(choice)
     {
@@ -133,9 +139,65 @@ int main()
                     break;
 
 
+          case 4:   int found = 0;
+                    song *temp = head;
+
+                    printf("\n1. Search by ID");
+                    printf("\n2. Search by name");
+                    printf("\nEnter choice: ");
+                    scanf("%d", &search_choice);
+
+                    if(search_choice == 1)
+                    {
+                        printf("Enter song ID: ");
+                        scanf("%d", &search_id);
+                    }
+                    else if(search_choice == 2)
+                    {
+                        printf("Enter song name: ");
+                        scanf(" %99[^\n]", search_name);
+                    }
+                    else
+                    {
+                        printf("Invalid choice!");
+                        break;
+                    }
+
+                    while(temp != NULL)
+                    {
+                        if(search_choice == 1 && temp->id == search_id)
+                        {
+                            found = 1;
+                        }
+                        else if(search_choice == 2 &&
+                                strcmp(temp->song_name, search_name) == 0)
+                        {
+                            found = 1;
+                        }
+
+                        if(found == 1)
+                        {
+                            printf("\nSong found!");
+                            printf("\nSong ID: %d", temp->id);
+                            printf("\nSong Name: %s", temp->song_name);
+                            printf("\nArtist: %s", temp->artist);
+                            printf("\nDuration: %.2f\n", temp->duration);
+                            break;
+                        }
+
+                        temp = temp->next;
+                    }
+
+                    if(found == 0)
+                    {
+                        printf("\nSong not found!");
+                    }
+
+                    break;
 
 
-         case 4: printf("close");
+
+         case 5: printf("close");
                  break;
 
 
@@ -143,7 +205,7 @@ int main()
                  break;
 
        }
-    }while(choice!=4);
+    }while(choice!=5);
 
 
 
